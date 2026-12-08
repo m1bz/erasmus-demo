@@ -3,12 +3,12 @@ package ro.universitate.erasmus.controller;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.http.ResponseEntity;
 import org.springframework.boot.webmvc.error.ErrorController;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
-import ro.universitate.erasmus.dto.api.ApiDtos;
+import ro.universitate.erasmus.dto.api.CommonApiDtos;
 
 @Controller
 public class HtmlErrorController implements ErrorController {
@@ -26,7 +26,7 @@ public class HtmlErrorController implements ErrorController {
             String message = status == 404 ? "Adresa API cerută nu există."
                 : status == 405 ? "Metoda HTTP nu este disponibilă pentru această adresă API."
                 : "Cererea API nu a putut fi procesată.";
-            return ResponseEntity.status(status).body(new ApiDtos.ErrorResponse(status, code, message, path));
+            return ResponseEntity.status(status).body(new CommonApiDtos.ErrorResponse(status, code, message, path));
         }
         model.addAttribute("message", status == 404 ? "Pagina cerută nu există."
             : "A apărut o eroare la afișarea paginii.");
