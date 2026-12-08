@@ -3,28 +3,38 @@ package ro.universitate.erasmus;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
+
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import ro.universitate.erasmus.dto.ProfileRequest;
-import ro.universitate.erasmus.entity.*;
-import ro.universitate.erasmus.repository.*;
+import ro.universitate.erasmus.entity.Course;
+import ro.universitate.erasmus.entity.Faculty;
+import ro.universitate.erasmus.entity.Semester;
+import ro.universitate.erasmus.entity.StudyProgram;
+import ro.universitate.erasmus.entity.University;
+import ro.universitate.erasmus.repository.CourseRepository;
+import ro.universitate.erasmus.repository.FacultyRepository;
+import ro.universitate.erasmus.repository.StudyProgramRepository;
+import ro.universitate.erasmus.repository.UniversityRepository;
 import ro.universitate.erasmus.service.FormOptionsService;
+import ro.universitate.erasmus.service.FormOptionsServiceImpl;
 
 class FormOptionsServiceTest {
     UniversityRepository universities = mock(UniversityRepository.class);
     FacultyRepository faculties = mock(FacultyRepository.class);
     StudyProgramRepository programs = mock(StudyProgramRepository.class);
     CourseRepository courses = mock(CourseRepository.class);
-    FormOptionsService service = new FormOptionsService(universities, faculties, programs, courses);
+    FormOptionsService service = new FormOptionsServiceImpl(universities, faculties, programs, courses);
 
-    @Test void selectedStudyYearOnlyOffersAcademicYearsWithCoursesForThatYear() {
+    @Test
+    void selectedStudyYearOnlyOffersAcademicYearsWithCoursesForThatYear() {
         University university = new University("Universitatea A", "Galați", "România");
-        university.id = 1L;
+        university.setId(1L);
         Faculty faculty = new Faculty(university, "Informatică");
-        faculty.id = 2L;
+        faculty.setId(2L);
         StudyProgram program = new StudyProgram(faculty, "Informatică");
-        program.id = 3L;
+        program.setId(3L);
         Course yearTwo = course(program, 4L, 2, "2026-2027", Semester.FIRST);
         Course yearThree = course(program, 5L, 3, "2027-2028", Semester.SECOND);
 
@@ -47,7 +57,7 @@ class FormOptionsServiceTest {
     private Course course(StudyProgram program, Long id, int studyYear, String academicYear, Semester semester) {
         Course course = new Course(program, "C" + id, "Curs", "Descriere", 30,
             studyYear, academicYear, semester);
-        course.id = id;
+        course.setId(id);
         return course;
     }
 }
