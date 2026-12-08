@@ -115,19 +115,19 @@ public class DemoDataLoader implements ApplicationRunner {
 
     private void addAgreement(StudyProgram home, StudyProgram host, Semester semester, boolean active,
                               Course[] homeCourses, Course[] hostCourses, int[] indices) {
-        String academicYear = homeCourses[0].academicYear;
+        AcademicYear academicYear = homeCourses[0].getAcademicYear();
         ExchangeAgreement agreement = save(new ExchangeAgreement(home, host, academicYear, semester, active));
         for (int index : indices) {
             Course origin = homeCourses[index], destination = hostCourses[index];
             String reason = "Ambele discipline evaluează " +
                 topic(origin, semester, index) +
-                " prin aplicații comparabile de " + origin.ects + " ECTS.";
+                " prin aplicații comparabile de " + origin.getEcts() + " ECTS.";
             save(new CourseEquivalence(agreement, origin, destination, reason));
         }
     }
 
     private static String topic(Course course, Semester semester, int index) {
-        if (course.studyYear == 3) {
+        if (course.getStudyYear() == 3) {
             String[] topics = {
                 "serviciile distribuite și comunicarea între componente",
                 "organizarea și analiza volumelor mari de date",
@@ -138,7 +138,7 @@ public class DemoDataLoader implements ApplicationRunner {
             };
             return topics[index];
         }
-        return topic(course.code.startsWith("INF"), semester, index);
+        return topic(course.getCode().startsWith("INF"), semester, index);
     }
 
     private static String topic(boolean informatics, Semester semester, int index) {
