@@ -1,10 +1,12 @@
 package ro.universitate.erasmus;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -119,6 +121,23 @@ class RecommendationApiTest {
             .andExpect(status().isOk()).andExpect(jsonPath("$.active").value(true));
         JsonNode afterReactivation = recommendations(homeUniversityId, homeFacultyId, homeProgramId);
         assertThat(byId(afterReactivation.path("recommendations"), "agreementId", agreementId)).isNotNull();
+
+        mvc.perform(delete(equivalenceLocation))
+            .andExpect(status().isNoContent());
+        mvc.perform(get(equivalenceLocation))
+            .andExpect(status().isNotFound());
+        JsonNode afterDeletion = recommendations(homeUniversityId, homeFacultyId, homeProgramId);
+        assertThat(byId(afterDeletion.path("recommendations"), "agreementId", agreementId)
+            .path("coveredEcts").asInt()).isZero();
+    }
+
+    @Test void apiResponsesIncludeSecurityAndCacheHeaders() throws Exception {
+        mvc.perform(get("/api/v1/health"))
+            .andExpect(status().isOk())
+            .andExpect(header().string("X-Content-Type-Options", "nosniff"))
+            .andExpect(header().string("X-Frame-Options", "SAMEORIGIN"))
+            .andExpect(header().string("Cache-Control", "no-store"))
+            .andExpect(header().exists("Content-Security-Policy"));
     }
 
     @Test void agreementAndEquivalenceRulesRejectInvalidReferencesAndMappings() throws Exception {
