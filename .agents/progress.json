@@ -1,22 +1,22 @@
 {
   "projectVersion": "0.0.1-SNAPSHOT",
-  "completedMilestones": ["M1", "M2", "M3", "M4", "M5"],
+  "completedMilestones": ["M1", "M2", "M3", "M4", "M5", "M6"],
   "currentMilestone": null,
   "lastVerifiedCommand": "./mvnw clean verify",
-  "lastVerifiedResult": "BUILD SUCCESS; 22 tests, 0 failures, 0 errors",
+  "lastVerifiedResult": "BUILD SUCCESS; 31 tests, 0 failures, 0 errors",
   "reviewVerification": {
     "postmanCollection": "12 requests replayed against local HTTPS; coverage 22 -> 27 -> 30 ECTS",
-    "businessFlow": "Activation, deactivation, mapping correction and rejected correction preserving the previous mapping verified",
+    "businessFlow": "Activation, deactivation, mapping correction and rejected correction preserving the previous mapping verified; equivalence deletion added and verified",
     "apiErrors": "400, 404, 405, 415 returned JSON; browser 404 remained HTML",
     "persistentRestart": "Coverage 30/30 and 6 mappings preserved; seed remained at 174 courses, 12 programs, 25 agreements",
-    "courseCompliance": "Partial; remaining rubric differences documented in docs/cerinte-curs.md"
+    "courseCompliance": "Sprint 1-4 core requirements covered (design docs, encapsulated entities with validation/listeners/VO, service interfaces/factories/audit, JPA EntityGraph & DataJpaTest, split DTOs, RestTemplate integration test, MVC & security header tests)"
   },
   "mutationChecks": {
     "inactiveFilter": "2 test errors detected",
     "doubleCredit": "3 test failures detected",
     "roundedStatus": "1 test failure detected"
   },
-  "httpChecks": "GET /, A, B, comparison: 200; invalid profile: 400; unknown route: HTML 404",
+  "httpChecks": "GET /, A, B, comparison: 200; invalid profile: 400; unknown route: HTML 404; RestTemplate random-port HTTP tests passed",
   "readmeStartCheck": "./mvnw spring-boot:run started on port 8080; GET / returned 200",
   "browserCheck": "Chrome headless at 390px: form to results to comparison, selection reset, table scroll, zero console errors",
   "remaining": []
