@@ -1,6 +1,9 @@
 package ro.universitate.erasmus.dto;
 
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
 import ro.universitate.erasmus.entity.Semester;
 
 public record ProfileRequest(
@@ -8,6 +11,6 @@ public record ProfileRequest(
     @NotNull Long facultyId,
     @NotNull Long programId,
     @NotNull @Positive Integer studyYear,
-    @NotBlank String academicYear,
+    @NotBlank @Pattern(regexp = "\\d{4}-\\d{4}") String academicYear,
     @NotNull Semester semester
 ) {}
